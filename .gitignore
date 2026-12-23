@@ -1,0 +1,12 @@
+bin/
+obj/
+*.user
+.vs/
+target/
+*.exe
+*.dll
+*.pdb
+*.cor
+markcfg0
+*.lmjob
+third_party/

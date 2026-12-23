@@ -1,0 +1,32 @@
+name: Windows build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust toolchain
+        shell: pwsh
+        run: rustup toolchain install stable --profile minimal
+      - name: Fetch pinned DBK2JP source
+        shell: pwsh
+        run: ./scripts/fetch-driver.ps1
+      - name: Offline bridge tests
+        run: cargo +stable test --manifest-path bridge/Cargo.toml
+      - name: Build native bridge
+        run: cargo +stable build --release --manifest-path bridge/Cargo.toml
+      - uses: microsoft/setup-msbuild@v2
+      - name: Build WPF .NET Framework 4.8 x86
+        run: msbuild LaserMarking.sln /p:Configuration=Release /p:Platform=x86 /m
+      - name: Package application
+        shell: pwsh
+        run: |
+          Copy-Item bridge/target/release/laserbridge.exe src/LaserMarking/bin/Release/
+          Compress-Archive -Path src/LaserMarking/bin/Release/* -DestinationPath LaserMarking-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LaserMarking-Windows
+          path: LaserMarking-Windows.zip

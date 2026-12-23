@@ -1,0 +1,8 @@
+[package]
+name = "laserbridge"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Protocol implementation is pinned to an audited upstream revision; no vendor DLLs.
+dbk2jp = { path = "../third_party/CtrlBSL/rust" }
