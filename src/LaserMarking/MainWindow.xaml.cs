@@ -16,6 +16,7 @@ namespace LaserMarking
     {
         private MarkJob job = new MarkJob();
         private readonly DriverClient driver = new DriverClient();
+        private BslProjectFile bslReference;
         private string jobPath, configPath;
         private bool isBusy;
 
@@ -182,6 +183,37 @@ namespace LaserMarking
                 configPath = dialog.FileName; job.FieldSize = size; FieldBox.Text = size.ToString(CultureInfo.InvariantCulture);
                 ConfigText.Text = "Calibration: " + System.IO.Path.GetFileName(configPath) + " · " + size + " mm";
                 PaintField();
+            }
+            catch (Exception ex) { Error(ex); }
+        }
+        private void OpenBsl_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new OpenFileDialog { Filter = "BSL 5.2.4 project (*.orzx)|*.orzx" };
+            if (dialog.ShowDialog() != true) return;
+            try
+            {
+                bslReference = BslProjectFile.Load(dialog.FileName);
+                StatusText.Text = "BSL reference: " + System.IO.Path.GetFileName(dialog.FileName) +
+                    " · " + bslReference.ObjectCount + " objects (read-only)";
+                MessageBox.Show("BSL .orzx version " + bslReference.FormatVersion +
+                    ", reported objects: " + bslReference.ObjectCount +
+                    "\nVisible labels: " + String.Join(", ", bslReference.VisibleStrings) +
+                    "\n\nThis file is held separately from the editable LaserMarking job. " +
+                    "No geometry or laser parameters are imported.",
+                    "BSL file inspection", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex) { bslReference = null; Error(ex); }
+        }
+        private void CopyBsl_Click(object sender, RoutedEventArgs e)
+        {
+            if (bslReference == null) { Error(new InvalidOperationException("Open a BSL .orzx file first.")); return; }
+            var dialog = new SaveFileDialog { Filter = "BSL 5.2.4 project (*.orzx)|*.orzx",
+                FileName = System.IO.Path.GetFileNameWithoutExtension(bslReference.SourcePath) + "-copy.orzx" };
+            if (dialog.ShowDialog() != true) return;
+            try
+            {
+                bslReference.SaveUnmodifiedCopy(dialog.FileName);
+                StatusText.Text = "Verified unmodified BSL copy: " + System.IO.Path.GetFileName(dialog.FileName);
             }
             catch (Exception ex) { Error(ex); }
         }

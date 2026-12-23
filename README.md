@@ -10,6 +10,7 @@ No Python, BslAppSimple executable, or vendor DLL is included.
 - Discover and read a BSL DBK2JP board through its existing Cypress driver; load the machine's own `Plug/markcfg0`; preview the outline with the red pilot; send fiber vector paths, and request a software stop.
 - Keep machine config out of Git. The app checks coordinates and calibration file size before it sends a job. A Mark action asks for confirmation. The serial advances only when the driver reports that the job queue drained.
 - Text uses the installed Segoe UI font and is converted to vector outlines. QR, filled text, raster engraving and DXF are outside this first build.
+- Inspect a BslAppSimple 5.2.4 `.orzx` file in read-only mode and make a verified byte-identical copy for interoperability testing. This does **not** import its objects into the editor or generate a new native BSL project from an `.lmjob` file.
 
 **Hardware verification is outstanding.** The driver upstream has been tested on a
 DBK2JP family board, not this exact `SIMPLEDBK2JP_A` + laser source. Its queue
@@ -86,6 +87,19 @@ firmware or G-code file.
    verify software stop and loss-of-USB behavior.
 4. Only then test text outlines and serial operation. Confirm the completed
    serial manually until job completion has been confirmed on this board.
+
+## BSL project format testing
+
+`Inspect BSL .orzx` reads the supplied BslAppSimple 5.2.4 binary variant
+(header version 60), reports its object count and readable labels without
+changing the editable job. `Copy BSL .orzx` writes to a new filename and
+checks the copy's SHA-256 against the original bytes. The native project format
+has no published object schema in this repository; its geometry, pen settings,
+serial fields and optional encryption cannot yet be safely mapped or written.
+The supplied seven autosave samples contain several objects each. A blank
+document and single-object samples saved by BslAppSimple are needed to test
+editing and writing `.orzx` compatible with that application. User files and
+machine-specific data are excluded from this public repository.
 
 ## Source evidence
 

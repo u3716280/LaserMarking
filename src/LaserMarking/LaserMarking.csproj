@@ -20,7 +20,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" /><Reference Include="System.Core" />
-    <Reference Include="System.Xml" /><Reference Include="System.Xaml" /><Reference Include="WindowsBase" />
+    <Reference Include="System.Xml" /><Reference Include="System.Xaml" /><Reference Include="System.Security" /><Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" /><Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
@@ -29,6 +29,7 @@
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="MainWindow.xaml.cs"><DependentUpon>MainWindow.xaml</DependentUpon></Compile>
     <Compile Include="JobModel.cs" />
+    <Compile Include="BslProjectFile.cs" />
     <Compile Include="Planner.cs" />
     <Compile Include="DriverClient.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
