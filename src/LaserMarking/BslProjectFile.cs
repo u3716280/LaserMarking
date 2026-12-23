@@ -17,7 +17,14 @@ namespace LaserMarking
         public int ObjectCount { get; private set; }
         public IReadOnlyList<string> VisibleStrings { get; private set; }
 
-        private BslProjectFile() { }
+        private BslProjectFile(string path, byte[] data, int version, int count)
+        {
+            SourcePath = path;
+            bytes = data;
+            FormatVersion = version;
+            ObjectCount = count;
+            VisibleStrings = ExtractStrings(data).AsReadOnly();
+        }
 
         public static BslProjectFile Load(string path)
         {
@@ -31,11 +38,7 @@ namespace LaserMarking
             // BslAppSimple 5.2.4 autosave files; other versions need samples.
             if (version != 60 || count < 0 || count > 100000)
                 throw new InvalidDataException("This BSL .orzx variant has not been verified.");
-            return new BslProjectFile {
-                SourcePath = Path.GetFullPath(path), bytes = data,
-                FormatVersion = version, ObjectCount = count,
-                VisibleStrings = ExtractStrings(data).AsReadOnly()
-            };
+            return new BslProjectFile(Path.GetFullPath(path), data, version, count);
         }
 
         public void SaveUnmodifiedCopy(string destination)
