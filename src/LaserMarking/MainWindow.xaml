@@ -6,13 +6,19 @@
   </Window.Resources>
   <DockPanel Margin="12">
     <Border DockPanel.Dock="Top" Background="#173C55" CornerRadius="6" Padding="12" Margin="0,0,0,8">
-      <StackPanel Orientation="Horizontal">
-        <TextBlock Text="LASER MARKING" FontSize="18" FontWeight="Bold" Foreground="White" Margin="4,0,20,0"/>
-        <Button Content="New" Click="New_Click"/><Button Content="Open" Click="Open_Click"/>
-        <Button Content="Save" Click="Save_Click"/><Button Content="Select calibration" Click="Config_Click"/>
-        <Button Content="Inspect BSL .orzx" Click="OpenBsl_Click" ToolTip="Read native BSL file without editing it"/>
-        <Button Content="Copy BSL .orzx" Click="CopyBsl_Click" ToolTip="Make a byte-identical copy of the opened BSL file"/>
-        <TextBlock x:Name="ConfigText" Text="Calibration: not selected" Foreground="White" Margin="16,0"/>
+      <StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="LASER MARKING" FontSize="18" FontWeight="Bold" Foreground="White" Margin="4,0,20,0"/>
+          <Button Content="New" Click="New_Click"/><Button Content="Open" Click="Open_Click"/>
+          <Button Content="Save" Click="Save_Click"/><Button Content="Select calibration" Click="Config_Click"/>
+          <TextBlock x:Name="ConfigText" Text="Calibration: not selected" Foreground="White" Margin="16,0"/>
+        </StackPanel>
+        <WrapPanel Margin="0,5,0,0">
+          <Button Content="Inspect BSL .orzx" Click="OpenBsl_Click" ToolTip="Read native BSL file without editing it"/>
+          <Button Content="Copy BSL .orzx" Click="CopyBsl_Click" ToolTip="Make a byte-identical copy of the opened BSL file"/>
+          <Button Content="Import BSL line" Click="ImportBslLine_Click" ToolTip="Test import of one two-point line from the inspected BSL file"/>
+          <Button Content="Export BSL line" Click="ExportBslLine_Click" ToolTip="Experimental export using your blank and line BSL templates"/>
+        </WrapPanel>
       </StackPanel>
     </Border>
     <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="#CCD8E0" BorderThickness="1" Padding="8" Margin="0,8,0,0">

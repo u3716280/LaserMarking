@@ -217,6 +217,39 @@ namespace LaserMarking
             }
             catch (Exception ex) { Error(ex); }
         }
+        private void ImportBslLine_Click(object sender, RoutedEventArgs e)
+        {
+            if (bslReference == null) { Error(new InvalidOperationException("Inspect a BSL line file first.")); return; }
+            try
+            {
+                var line = BslLineInterop.ImportSingleLine(bslReference.SourcePath);
+                if (MessageBox.Show("Replace the editable job with the one detected line? BSL pen settings are not imported.",
+                    "Test BSL line import", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+                job = new MarkJob(); job.Shapes.Add(line); jobPath = null;
+                SetJobFields(); RefreshShapes(); PaintField();
+                StatusText.Text = "Imported one BSL line; save as .lmjob to retain edits.";
+            }
+            catch (Exception ex) { Error(ex); }
+        }
+        private void ExportBslLine_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                ReadJobFields(); Planner.Generate(job);
+                var blank = new OpenFileDialog { Title = "Select your BSL blank project",
+                    Filter = "BSL 5.2.4 project (*.orzx)|*.orzx" };
+                if (blank.ShowDialog() != true) return;
+                var line = new OpenFileDialog { Title = "Select your BSL one-line project",
+                    Filter = "BSL 5.2.4 project (*.orzx)|*.orzx" };
+                if (line.ShowDialog() != true) return;
+                var output = new SaveFileDialog { Title = "Save experimental BSL one-line project",
+                    Filter = "BSL 5.2.4 project (*.orzx)|*.orzx", FileName = "LaserMarking-line-test.orzx" };
+                if (output.ShowDialog() != true) return;
+                BslLineInterop.ExportSingleLine(blank.FileName, line.FileName, output.FileName, job);
+                StatusText.Text = "BSL test file saved. Open it in BslAppSimple and check geometry and pen settings before marking.";
+            }
+            catch (Exception ex) { Error(ex); }
+        }
         private async Task RunDriver(string operation, bool needsPlan)
         {
             if (isBusy) return;
