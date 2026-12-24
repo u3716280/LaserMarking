@@ -104,10 +104,12 @@ The blank and line samples have identical document bytes except the object
 count and document UUID; the line sample adds a 266-byte record containing two
 float32 XY vertices. This test writer reuses the template's opaque settings
 and line record, changing only the count and four coordinates. Pen parameters
-are inherited from the line template, **not** the LaserMarking job. The file
-has been structurally checked but has not yet been opened by BslAppSimple;
-open it there and visually verify its geometry and pen settings **before any
-marking**. Text, multiple objects, serial data, fills and encrypted `.orzx`
+are inherited from the line template, **not** the LaserMarking job. The user
+opened a generated test file in BslAppSimple and confirmed that it displayed
+a centered horizontal 20 mm line. This verifies that one generated file opens
+and its line geometry displays as intended. Other positions, line lengths,
+pen settings, and actual marking still need validation **before any marking**.
+Text, multiple objects, serial data, fills and encrypted `.orzx`
 remain unsupported. User samples and machine-specific data are excluded from
 this public repository.
 
